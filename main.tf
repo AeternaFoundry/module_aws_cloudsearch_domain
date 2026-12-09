@@ -37,5 +37,14 @@ resource "aws_cloudsearch_domain" "cloudsearch_domains" {
       desired_replication_count = scaling_parameters.value.desired_replication_count
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

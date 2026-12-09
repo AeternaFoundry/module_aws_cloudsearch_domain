@@ -24,6 +24,10 @@ Optional:
         - desired_instance_type (optional)
         - desired_partition_count (optional)
         - desired_replication_count (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -50,6 +54,11 @@ EOT
       desired_instance_type     = optional(string)
       desired_partition_count   = optional(number)
       desired_replication_count = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
